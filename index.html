@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Debt Snake: Wealth Accumulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background grid -->
+    <div class="bg-grid"></div>
+
+    <!-- Floating particles -->
+    <div id="particles"></div>
+
+    <div class="game-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1>THE DEBT SNAKE</h1>
+                <div class="subtitle">Wealth Accumulator</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Current Wealth</div>
+                <div class="stat-value" id="scoreDisplay">Rs. 0</div>
+                <div class="tier-badge" id="tierBadge">Beginner</div>
+            </div>
+
+            <div class="stat-card high">
+                <div class="stat-label">Highest Asset</div>
+                <div class="stat-value" id="highScoreDisplay">Rs. 0</div>
+            </div>
+
+            <div class="stat-card debt">
+                <div class="stat-label">Debt Multiplier</div>
+                <div class="stat-value" id="debtDisplay">1.0x</div>
+            </div>
+
+            <div class="game-status">
+                <span class="status-indicator" id="statusIndicator"></span>
+                <span id="statusText">Ready to Trade</span>
+            </div>
+
+            <div class="instructions">
+                <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or swipe to move<br>
+                Eat green coins to grow wealth<br>
+                Catch gold briefcases for jackpot<br>
+                Avoid red debt blocks & walls
+            </div>
+        </div>
+
+        <!-- Game Board -->
+        <div class="game-board-wrapper">
+            <div class="canvas-container" id="canvasContainer">
+                <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+                <!-- Start Overlay -->
+                <div class="overlay" id="startOverlay">
+                    <div class="overlay-title">THE DEBT SNAKE</div>
+                    <div class="overlay-subtitle">Navigate the markets. Avoid the debt.<br>Build your empire.</div>
+                    <div class="overlay-score" id="startHighScore">0</div>
+                    <div class="overlay-score-label">Highest Asset Recorded</div>
+                    <button class="btn-primary" id="startBtn">Start Trading</button>
+                </div>
+
+                <!-- Game Over Overlay -->
+                <div class="overlay hidden" id="gameOverOverlay">
+                    <div class="overlay-title game-over-title">BANKRUPT!</div>
+                    <div class="overlay-subtitle" id="bankruptReason">Market crash detected</div>
+                    <div class="overlay-score" id="finalScore">0</div>
+                    <div class="overlay-score-label">Final Wealth</div>
+                    <button class="btn-primary" id="restartBtn">Reinvest Capital</button>
+                </div>
+            </div>
+
+            <!-- Mobile D-Pad -->
+            <div class="dpad" id="dpad">
+                <div class="dpad-btn empty"></div>
+                <div class="dpad-btn" data-dir="up">▲</div>
+                <div class="dpad-btn empty"></div>
+                <div class="dpad-btn" data-dir="left">◀</div>
+                <div class="dpad-btn empty"></div>
+                <div class="dpad-btn" data-dir="right">▶</div>
+                <div class="dpad-btn empty"></div>
+                <div class="dpad-btn" data-dir="down">▼</div>
+                <div class="dpad-btn empty"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
